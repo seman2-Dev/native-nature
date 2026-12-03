@@ -1,4 +1,4 @@
-# NATIVENATURE
+# NativeNature
 
 Discover the Natural Heritage of Every Nation.
 
