@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures";
 
 const widths = [320, 390, 768, 1024, 1440, 1920];
 
@@ -41,7 +41,7 @@ test("theme choice persists after reload", async ({ page }) => {
 
 test("bookmark toggle and dialog work from the keyboard", async ({ page }) => {
   await page.goto("/design-system");
-  const bookmark = page.getByRole("button", { name: "Save Sample flower" });
+  const bookmark = page.getByRole("button", { name: "Save Demo flower" });
   await bookmark.press("Enter");
   await expect(bookmark).toHaveAttribute("aria-pressed", "true");
 
@@ -66,3 +66,14 @@ for (const theme of ["light", "dark"] as const) {
     });
   }
 }
+
+test("every sample species and collection is visibly marked as demo data", async ({ page }) => {
+  await page.goto("/design-system");
+  await expect(page.getByText("below are demo data, not real information")).toBeVisible();
+  const cards = page.locator("article");
+  await expect(cards).toHaveCount(8);
+  for (const card of await cards.all()) {
+    await expect(card.locator("[data-demo]")).toBeVisible();
+  }
+  await expect(page.locator("aside [data-demo]")).toBeVisible();
+});

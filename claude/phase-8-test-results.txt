@@ -1,0 +1,9 @@
+NativeNature Phase 8 test results
+Fresh extraction of NativeNature-phase-8-A.zip (same code as the final ZIP), npm ci, Node v22.23.5, Playwright 1.63.0, Chromium 158.0.8127.88, 2 CPUs. One full run only (five-run stability was Phase 7.1).
+tsc 0
+lint 0
+build 0
+audit 0
+playwright:  385 passed (8.0m);
+npm audit: found 0 vulnerabilities
+Tests: 385 = 379 (Phase 7.1) + 6 new (phase8.spec.ts). 0 failed, 0 skipped.

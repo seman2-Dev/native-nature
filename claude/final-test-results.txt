@@ -1,0 +1,9 @@
+NativeNature final verification (12 Dec 2026)
+Fresh extraction of NativeNature-final-A.zip, npm ci, Node v22.23.5, npm 10.9.9, Playwright 1.63.0, Chromium 158, one full run.
+tsc 0
+lint 0
+build 0
+audit 0
+playwright:  389 passed (6.6m);
+npm audit: found 0 vulnerabilities
+Tests: 389 = 388 + 1 new report test. 0 failed, 0 skipped.

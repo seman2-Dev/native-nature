@@ -1,0 +1,9 @@
+NativeNature Phase 8.1 test results
+Fresh extraction of NativeNature-phase-8.1-A.zip, npm ci, Node v22.23.5, npm 10.9.9 (NOT your Node 24 / npm 12), Playwright 1.63.0, Chromium 158, one full run.
+tsc 0
+lint 0
+build 0
+audit 0
+playwright:  388 passed (7.6m);
+npm audit: found 0 vulnerabilities
+Tests: 388 = 385 (Phase 8) + 3 new (phase8-1.spec.ts). 0 failed, 0 skipped.

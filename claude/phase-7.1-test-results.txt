@@ -1,0 +1,17 @@
+NativeNature Phase 7.1 test results
+Fresh extraction of NativeNature-phase-7.1-A.zip (same code as the final ZIP; see report section 1). Node v22.23.5, npm 10.9.9, Playwright 1.63.0, Chromium 158.0.8127.88, Ubuntu 24.04, 2 CPUs.
+
+tsc exit 0
+lint exit 0
+build exit 0
+audit exit 0
+run 1:  379 passed (7.4m); secs=444
+run 2:  379 passed (7.3m); secs=439
+run 3:  379 passed (7.5m); secs=448
+run 4:  379 passed (7.2m); secs=433
+run 5:  379 passed (7.3m); secs=437
+
+npm audit:
+found 0 vulnerabilities
+
+Tests discovered: 379 passed lines in run 1 (379 total: 371 Phase 7 + 3 resolver + 5 content-in-document)

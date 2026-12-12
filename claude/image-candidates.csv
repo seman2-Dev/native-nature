@@ -1,0 +1,13 @@
+candidate_id,country,subject_id,subject,source_host,source_title_or_category,evidence_level,licence_known,creator_known,downloaded,visually_inspected,status,caution
+C001,bangladesh,hilsa,Hilsa (Tenualosa ilisha),commons.wikimedia.org,Category:Tenualosa ilisha,search-result-title-only,no,no,no,no,needs-review,confirm species and licence on the file page
+C002,bangladesh,hilsa,Hilsa (Tenualosa ilisha),commons.wikimedia.org,File:Hilsa fish.jpg,search-result-title-only,no,no,no,no,needs-review,confirm species and licence
+C003,bangladesh,hilsa,Hilsa (Tenualosa ilisha),commons.wikimedia.org,File:Ilish.JPG,search-result-title-only,no,no,no,no,needs-review,confirm species and licence
+C004,bangladesh,hilsa,Hilsa (Tenualosa ilisha),commons.wikimedia.org,File:Hilsa Ilisha Fish.jpg,search-result-title-only,no,no,no,no,needs-review,confirm species and licence
+C005,bangladesh,hoolock-gibbon,Hoolock gibbon,commons.wikimedia.org,Category:Hoolock hoolock,search-result-title-only,no,no,no,no,needs-review,western hoolock; check country
+C006,bangladesh,hoolock-gibbon,Hoolock gibbon,commons.wikimedia.org,File:Hoolock hoolock 001.jpg,search-result-title-only,no,no,no,no,needs-review,check country and licence
+C007,bangladesh,hoolock-gibbon,Hoolock gibbon,commons.wikimedia.org,File:Hoolock Gibbon by Dr Raju Kasambe 02.JPG,search-result-title-only,no,no,no,no,needs-review,may be photographed in India
+C008,bangladesh,sundari,Sundari (Heritiera fomes),commons.wikimedia.org,File:Sundari (Heritiera fomes) mangrove forest tree.jpg,search-result-title-only,no,no,no,no,needs-review,confirm caption names Heritiera fomes
+C009,bangladesh,sundari,Sundari (Heritiera fomes),commons.wikimedia.org,File:Sundari Tree.JPG,search-result-title-only,no,no,no,no,needs-review,confirm species
+C010,bangladesh,white-water-lily,White water lily (Nymphaea pubescens),commons.wikimedia.org,File:National flower of bangladesh.JPG,search-result-title-only,no,no,no,no,needs-review,confirm Nymphaea pubescens
+C011,bangladesh,white-water-lily,White water lily (Nymphaea pubescens),commons.wikimedia.org,File:Nymphaea on the lake.jpg,search-result-title-only,no,no,no,no,needs-review,confirm species; N. nouchali is a different species
+C012,india,bengal-tiger,Bengal tiger,commons.wikimedia.org,Category:Tigers in India,search-result-title-only,no,no,no,no,needs-review,category only; pick a file and read its page

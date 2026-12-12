@@ -1,0 +1,6 @@
+Final completion mission, 2026-12-12. Cloud session, Node 22.23.5, npm 10.9.9, Chromium only.
+FRESH EXTRACTION of the pre-test ZIP (excluding node_modules/.next/test-results/tsbuildinfo/.env):
+ npm ci 0 | tsc 0 | lint 0 (max-warnings=0) | build 0 | npm audit: 0 vulnerabilities
+ Playwright: 390 passed, 0 failed, 0 skipped (7.4 min), one run.
+Changes vs the previous 389: +1 test (candidate sheet); the country-report test's column indexes were shifted for the new "Candidate leads" column (no assertion weakened).
+PREVIOUSLY RECORDED (not re-run as such): 389 passed on Node 22.23.5. Not a Node 24 result; Node 24, Safari, Firefox, real devices and screen readers were never run.
