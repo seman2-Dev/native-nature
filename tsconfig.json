@@ -9,10 +9,7 @@
     "strict": true,
     "noUncheckedIndexedAccess": true,
     "noEmit": true,
-<<<<<<< HEAD
-=======
     "allowImportingTsExtensions": true,
->>>>>>> 42bf7b9 (chore: initialize Next.js project tooling)
     "module": "esnext",
     "moduleResolution": "bundler",
     "resolveJsonModule": true,

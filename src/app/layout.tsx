@@ -25,7 +25,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
       <body className="flex min-h-dvh flex-col">
         <ThemeProvider>
           <a href="#main" className="sr-only z-50 rounded-pill bg-sun px-4 py-2 text-on-accent focus:not-sr-only focus:fixed focus:top-3 focus:left-3">

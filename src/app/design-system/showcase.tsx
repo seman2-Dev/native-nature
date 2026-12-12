@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { CardGrid, SplitLayout } from "@/components/layout/layouts";
 import { Section } from "@/components/layout/section";
 import { BookmarkButton } from "@/components/shared/bookmark-button";
+import { DemoFlag } from "@/components/shared/demo-flag";
 import { EmptyState } from "@/components/shared/empty-state";
 import { FactList } from "@/components/shared/fact-list";
 import { FeatureTile } from "@/components/shared/feature-tile";
@@ -22,6 +23,7 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Skeleton } from "@/components/ui/skeleton";
+import { DEMO_LABEL, demoSpecies, demoTiles } from "@/data/demo/design-system";
 import { IUCN_STATUSES, type IucnStatus } from "@/types/conservation";
 
 const colours = [
@@ -32,13 +34,6 @@ const colours = [
 ] as const;
 
 const mapColours = [["Water", "bg-map-water"], ["Land", "bg-map-land"], ["Has content", "bg-map-available"], ["Selected", "bg-map-selected"]] as const;
-
-const samples = [
-  { name: "Sample flower", sci: "Flos exemplaris", status: "LC" },
-  { name: "Sample tree", sci: "Arbor exemplaris", status: "VU" },
-  { name: "Sample bird", sci: "Avis exemplaris", status: "EN" },
-  { name: "Sample orchid with a much longer common name", sci: "Orchis exemplaris longissima", status: "CR" },
-] satisfies { name: string; sci: string; status: IucnStatus }[];
 
 export function Showcase() {
   const [saved, setSaved] = useState<Set<string>>(new Set());
@@ -72,7 +67,7 @@ export function Showcase() {
           <p className="font-serif text-display">Mangrove forests</p>
           <p className="font-serif text-title">Rivers and wetlands</p>
           <p className="font-serif text-heading">Native flowers</p>
-          <p className="font-serif text-subheading italic">Scientificum nomen</p>
+          <p className="font-serif text-subheading italic">Scientific name style (demo text)</p>
           <p className="max-w-xl text-lead">Lead text introduces a country or species in a sentence or two.</p>
           <p className="max-w-xl">Body text is set in Figtree at 16 pixels with open line spacing for comfortable reading.</p>
         </div>
@@ -88,7 +83,7 @@ export function Showcase() {
           <Button variant="ghost">Cancel</Button>
           <Button variant="link">View all countries</Button>
           <Button disabled>Unavailable</Button>
-          <Button variant="outline" onClick={() => toast.success("Sample notification")}>Show notification</Button>
+          <Button variant="outline" onClick={() => toast.success("Demo notification")}>Show notification</Button>
           <Dialog>
             <DialogTrigger asChild><Button variant="outline">Open dialog</Button></DialogTrigger>
             <DialogContent>
@@ -113,7 +108,7 @@ export function Showcase() {
           <Badge variant="coral">Rare</Badge><Badge variant="blossom">Flower</Badge><Badge variant="outline">Unverified</Badge>
         </div>
         <div className="mt-10">
-          <FilterBar label="Sample species filters">
+          <FilterBar label="Demo species filters">
             <div className="space-y-1.5"><Label htmlFor="q">Search</Label><Input id="q" placeholder="Common or scientific name" /></div>
             <div className="space-y-1.5">
               <Label htmlFor="status">Conservation status</Label>
@@ -135,18 +130,18 @@ export function Showcase() {
       </Section>
 
       <Section tone="deep" aria-labelledby="status-title">
-        <SectionHeading id="status-title" title="Conservation status" description="The nine IUCN Red List categories. Each shows its code and full name." />
+        <SectionHeading id="status-title" title="Conservation status" description="The nine IUCN Red List category names, shown as styles only. No species is being assessed here." />
         <ul className="flex flex-wrap gap-3">
           {(Object.keys(IUCN_STATUSES) as IucnStatus[]).map((code) => <li key={code}><StatusBadge status={code} /></li>)}
         </ul>
       </Section>
 
       <Section aria-labelledby="cards">
-        <SectionHeading id="cards" title="Species cards" description="Laid out like herbarium sheets, with the name label under the mounted photo." />
+        <SectionHeading id="cards" title="Species cards" description="Every card here is demo data: names and statuses are invented. Laid out like herbarium sheets, with the name label under the mounted photo." />
         <CardGrid>
-          {samples.map((s) => (
+          {demoSpecies.map((s) => (
             <li key={s.name}>
-              <SpeciesCard name={s.name} scientificName={s.sci} status={s.status} origin="Sample country" href="#cards" image={{ alt: s.name }}
+              <SpeciesCard demo name={s.name} scientificName={s.scientificName} status={s.status} origin={s.origin} href="#cards" image={{ alt: s.name }}
                 action={<BookmarkButton name={s.name} saved={saved.has(s.name)} onToggle={() => toggle(s.name)} />} />
             </li>
           ))}
@@ -156,17 +151,18 @@ export function Showcase() {
       <Section tone="cream" aria-labelledby="tiles">
         <SectionHeading id="tiles" title="Country and category tiles" />
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {(["leaf", "sun", "coral", "blossom"] as const).map((color, i) => (
-            <FeatureTile key={color} color={color} title={["Forests", "Fruits", "Birds", "Flowers"][i]!} description="A short introduction to this collection." href="#tiles" image={{ alt: "Sample collection" }} />
+          {demoTiles.map((tile) => (
+            <FeatureTile demo key={tile.title} color={tile.color} title={tile.title} description="Placeholder introduction for a demo collection." href="#tiles" image={{ alt: tile.title }} />
           ))}
         </div>
       </Section>
 
       <Section aria-labelledby="reading">
         <SectionHeading id="reading" title="Detail page layout" />
-        <SplitLayout aside={<FactList title="Classification" facts={[{ term: "Scientific name", value: <i>Flos exemplaris</i> }, { term: "Type", value: "Sample plant" }, { term: "Status", value: <StatusBadge status="NE" /> }]} />}>
+        <SplitLayout aside={<FactList title="Classification" demo facts={[{ term: "Scientific name", value: "Demo scientific name" }, { term: "Type", value: "Demo plant" }, { term: "Status", value: <StatusBadge status="NE" /> }]} />}>
           <div className="prose-nature">
-            <p>Story and species text uses a narrow reading column. This paragraph is sample copy that shows the line length and spacing.</p>
+            <DemoFlag>{DEMO_LABEL}: placeholder article text</DemoFlag>
+            <p>Story and species text uses a narrow reading column. This paragraph is placeholder copy that shows the line length and spacing.</p>
             <h3>Habitat</h3>
             <p>Subheadings divide long entries, and <a href="#reading">links stay underlined</a>.</p>
             <blockquote>A pull quote is marked with a leaf-green rule.</blockquote>
