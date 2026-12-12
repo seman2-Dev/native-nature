@@ -153,3 +153,9 @@ shown on the page that was read. The download script checks each one.
 
 Paste each ImgBB address into `imgbbUrl` in `src/data/images.json`. It then replaces the other
 sources everywhere. Run `npm run images:manifest` afterwards.
+
+## Phase 8: acquisition status and manual upload
+
+No photograph file exists yet: the environment that built this project could not reach any image host, so nothing was downloaded and nothing was verified by eye. `npm run images:download` (run on a machine with internet access) fetches only records whose source page was checked; options: `--country=`, `--category=`, `--dry-run`, `--force` (keeps the old file as `.previous`), `--include-unchecked`. It rejects HTML pages, truncated files and tiny images, never overwrites silently and warns about duplicate content.
+
+Upload by hand with `IMGBB_UPLOAD_GUIDE.md` and `IMGBB_UPLOAD_MANIFEST.csv` (regenerate with `npm run images:imgbb`). Reports: `claude/phase-8-image-acquisition-report.md`, `-licensing-report.md`, `-verification-report.md`. Unverified search leads for Wikimedia Commons files are in `claude/phase-8-candidate-leads.md`; they are not in any manifest.

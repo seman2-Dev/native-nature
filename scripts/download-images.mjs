@@ -1,11 +1,21 @@
 // Downloads every photo in src/data/images.json into public/images and validates it.
-// Options: --force (fetch again), --retries=N (default 2).
+// Options: --force (fetch again; the old file is kept as <name>.previous), --retries=N (default 2),
+// --country=<slug>, --category=<name>, --dry-run (list what would be fetched), --include-unchecked
+// (by default only records whose source page was checked are fetched).
+// Safety: never overwrites a photograph silently, rejects HTML and truncated files, flags duplicate content.
+import { createHash } from "node:crypto";
 import { mkdir, readFile, rename, rm, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
 
 const MANIFEST = "src/data/images.json";
 const force = process.argv.includes("--force");
+const dryRun = process.argv.includes("--dry-run");
+const includeUnchecked = process.argv.includes("--include-unchecked");
+const arg = (name) => process.argv.find((a) => a.startsWith(`--${name}=`))?.split("=")[1];
+const onlyCountry = arg("country");
+const onlyCategory = arg("category");
+const CHECKED = new Set(["source-page-checked", "verified-by-user"]);
 const retries = Number(process.argv.find((a) => a.startsWith("--retries="))?.split("=")[1] ?? 2);
 // For testing the script against a local server only.
 const hostOverride = process.env.IMAGE_HOST_OVERRIDE;
@@ -25,7 +35,8 @@ async function inspect(input) {
 
 async function fetchImage(url) {
   const target = hostOverride ? url.replace("https://images.pexels.com", hostOverride) : url;
-  const res = await fetch(`${target}?auto=compress&cs=tinysrgb&w=1920`, { signal: AbortSignal.timeout(60_000), headers: { "user-agent": "NATURENEST-image-downloader/1.0" } });
+  const query = new URL(target).hostname.endsWith("pexels.com") ? "?auto=compress&cs=tinysrgb&w=1920" : "";
+  const res = await fetch(`${target}${query}`, { signal: AbortSignal.timeout(60_000), headers: { "user-agent": "NativeNature-image-downloader/1.0" } });
   if (res.status !== 200) throw new Error(`HTTP ${res.status}`);
   const type = res.headers.get("content-type") ?? "";
   if (!type.startsWith("image/")) throw new Error(`not an image (content-type ${type || "missing"})`);
@@ -41,8 +52,19 @@ async function fetchImage(url) {
 
 const records = JSON.parse(await readFile(MANIFEST, "utf8"));
 let failures = 0;
+const skipped = [];
+const hashes = new Map();
 
 for (const record of records) {
+  if ((onlyCountry && record.country !== onlyCountry) || (onlyCategory && record.category !== onlyCategory)) continue;
+  if (!includeUnchecked && !CHECKED.has(record.verification)) {
+    skipped.push(`${record.id} (source not checked)`);
+    continue;
+  }
+  if (dryRun) {
+    console.log(`would fetch  ${record.id}  ${record.originalUrl}  ->  public${record.localPath}`);
+    continue;
+  }
   const file = path.join("public", record.localPath);
   const temp = `${file}.part`;
   try {
@@ -61,10 +83,15 @@ for (const record of records) {
       await mkdir(path.dirname(file), { recursive: true });
       await sharp(bytes).rotate().resize({ width: 1920, withoutEnlargement: true }).jpeg({ quality: 82, mozjpeg: true }).toFile(temp);
       await inspect(temp);
+      if (existing) await rename(file, `${file}.previous`);
       await rename(temp, file);
     }
     const { width, height } = await inspect(file);
     const { size } = await stat(file);
+    const digest = createHash("sha256").update(await readFile(file)).digest("hex");
+    const twin = hashes.get(digest);
+    if (twin) console.warn(`DUPLICATE ${record.id} has identical content to ${twin}`);
+    hashes.set(digest, record.id);
     Object.assign(record, { downloadStatus: "downloaded", downloadError: "", src: record.localPath, width, height, bytes: size });
     console.log(`ok      ${record.id}  ${width}x${height}  ${Math.round(size / 1024)} KB${existing && !force ? "  (already present)" : ""}`);
   } catch (error) {
@@ -76,7 +103,12 @@ for (const record of records) {
   }
 }
 
+if (dryRun) {
+  console.log(`\nDry run: nothing written. ${skipped.length} skipped (${skipped.join("; ") || "none"}).`);
+  process.exit(0);
+}
 await writeFile(MANIFEST, `${JSON.stringify(records, null, 2)}\n`);
 await import("./image-manifest.mjs");
-console.log(`\n${records.length - failures} of ${records.length} downloaded. Look at each photo before publishing.`);
+const attempted = records.filter((r) => (!onlyCountry || r.country === onlyCountry) && (!onlyCategory || r.category === onlyCategory) && (includeUnchecked || CHECKED.has(r.verification))).length;
+console.log(`\n${attempted - failures} of ${attempted} downloaded; ${skipped.length} skipped because their source page was not checked. Look at each photo before publishing.`);
 process.exitCode = failures ? 1 : 0;
